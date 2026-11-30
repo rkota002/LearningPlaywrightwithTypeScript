@@ -7,6 +7,7 @@ export class CreateServiceRequestPage {
   readonly addressId: Locator;
   readonly contactId: Locator;
   readonly addButton: Locator;
+  readonly servicerequestfromlist: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -15,6 +16,7 @@ export class CreateServiceRequestPage {
     this.addressId = page.locator('input[name="AddressId"]');
     this.contactId = page.locator('input[name="ContactId"]');
     this.addButton = page.getByRole('button', { name: 'Add', exact: true });
+    this.servicerequestfromlist = page.locator('(//div[contains(@class, \'list-group-item\')])[1]');
   }
 
   async openForSelectedCustomer(): Promise<void> {
@@ -41,6 +43,14 @@ export class CreateServiceRequestPage {
 
     await this.addButton.click();
     await this.page.waitForURL(/\/7\/schedule\/calendar(?:[?#].*)?$/);
+    await expect(this.page).toHaveURL(/\/7\/schedule\/calendar(?:[?#].*)?$/);
+    await expect(this.page.locator('.showSpinner')).toHaveCount(0, { timeout: 15000 });
     await expect(this.page.getByText(title, { exact: true })).toBeVisible();
+
+    await this.servicerequestfromlist.dblclick();
+    await expect(this.page.locator('.showSpinner')).toHaveCount(0, { timeout: 15000 });
+    await expect(this.page).toHaveURL(/.*\/schedule\/details\/sr\/\d+\/wo/);
+    await expect(this.page.locator('.showSpinner')).toHaveCount(0, { timeout: 15000 });
+    await expect(this.page.getByText(title, { exact: true })).toBeVisible();  
   }
 }

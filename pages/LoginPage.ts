@@ -13,11 +13,13 @@ export class LoginPage {
     this.loginButton = page.getByRole('button', { name: 'LOG IN' });
   }
 
-  async navigateToLogin() {
+  async navigateToLogin() 
+  {
     await this.page.goto('https://ram.dev.razorsync.com/7/login');
   }
 
-  async login(user: string, pass: string) {
+  async login(user: string, pass: string) 
+  {
     await this.username.fill(user);
     await this.password.fill(pass);
     await this.loginButton.click();

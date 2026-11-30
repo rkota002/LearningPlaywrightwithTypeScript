@@ -10,7 +10,8 @@ test('Verify Razorsync login functionality', async ({ page }) => {
   const username = process.env.RAZORSYNC_USERNAME;
   const password = process.env.RAZORSYNC_PASSWORD;
 
-  if (!username || !password) {
+  if (!username || !password) 
+  {
     throw new Error('Set RAZORSYNC_USERNAME and RAZORSYNC_PASSWORD');
   }
 
